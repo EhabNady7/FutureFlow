@@ -32,12 +32,12 @@ int main(void)
     {
         printf("Before Grade 1 : \n");
     }
-    else if (grade < 16)
+    else if (grade >= 16)
     {
         printf("Grade 16+ : \n");
     }
     else
     {
-        printf("Grade %d : \n", grade);
+        printf("Grade %d\n", grade);
     }
 }
