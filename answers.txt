@@ -1,0 +1,11 @@
+sort1 uses: bubble
+
+How do you know?: random5000
+
+sort2 uses: merge
+
+How do you know?: reversed10000
+
+sort3 uses: selection
+
+How do you know?: sorted50000
