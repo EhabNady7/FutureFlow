@@ -8,27 +8,22 @@ typedef struct
 {
     string name;
     int votes;
-}
-candidate;
+} candidate;
 
 candidate candidates[MAX];
 
 int candidate_count;
 
-
 bool vote(string name);
 void print_winner();
 
-
-
-int main(int argc , string argv[] )
+int main(int argc, string argv[])
 {
-if(argc < 2)
-{
-    printf ("Usage: ./plurality [candidate ...]\n");
-    return 1;
-}
-
+    if (argc < 2)
+    {
+        printf("Usage: ./plurality [candidate ...]\n");
+        return 1;
+    }
 
 candidate_count = argc-1;
 if(candidate_count > MAX)
@@ -81,9 +76,9 @@ max_votes = candidates[i].votes;
 }
 for(int i=0 ; i < candidate_count ; i++)
 {
-if(candidates[i].votes == max_votes)
-{
-printf("%s\n",candidates[i].name);
-}
-}
+        if (candidates[i].votes == max_votes)
+        {
+            printf("%s\n", candidates[i].name);
         }
+    }
+}
