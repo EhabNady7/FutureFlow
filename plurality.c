@@ -21,25 +21,24 @@ void print_winner();
 
 
 
-int main(int argc , int argv )
+int main(int argc , int argv[] )
 {
 if(argc < 2)
 {
     printf ("Usage: ./plurality [candidate ...]\n");
-    return1;
+    return 1;
 }
 
 
 candidate_count = argc-1;
 if(candidate_count > MAX)
 {
-    printf ("maximum number of candidates is %i \n ",MAX)
+    printf ("maximum number of candidates is %i \n ",MAX);
     return2;
 }
  for(int i = 0 ;i < candidate_count ; i++)
  {
 candidates[i].name = argv [i + 1];
-candidate_count=0;
  }
 int votes_count =get_int("Number of votes: ");
 
@@ -48,13 +47,16 @@ for(int i = 0 ;i < votes_count ; i++)
     string name = get_string("vote: ");
     if(!vote(name))
     {
-        printf("Invalid vote. \n);
+        printf("Invalid vote. \n");
     }
+}
 print_winner();
 return 0;
+
 }
 
 bool vote(string name)
+{
 for(int i=0 ; i < candidate_count ; i++)
 {
 if(strcmp(candidates[i].name, name) == 0)
@@ -71,7 +73,7 @@ void print_winner()
 int max_votes=0;
 for(int i=0 ; i < candidate_count ; i++)
 {
-if(candidate[i]_votes > max_votes)
+if(candidate[i].votes > max_votes)
 {
 max_votes = candidate[i]_votes
 }
