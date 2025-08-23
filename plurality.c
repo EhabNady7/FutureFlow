@@ -21,7 +21,7 @@ void print_winner();
 
 
 
-int main(int argc , int argv[] )
+int main(int argc , string argv[] )
 {
 if(argc < 2)
 {
@@ -76,12 +76,12 @@ for(int i=0 ; i < candidate_count ; i++)
 {
 if(candidates[i].votes > max_votes)
 {
-max_votes = candidate[i].votes
+max_votes = candidates[i].votes;
 }
 }
 for(int i=0 ; i < candidate_count ; i++)
 {
-if(candidate[i].votes == max_votes)
+if(candidates[i].votes == max_votes)
 {
 printf("%s\n",candidates[i].name);
 }
