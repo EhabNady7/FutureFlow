@@ -34,11 +34,12 @@ candidate_count = argc-1;
 if(candidate_count > MAX)
 {
     printf ("maximum number of candidates is %i \n ",MAX);
-    return2;
+    return 2;
 }
  for(int i = 0 ;i < candidate_count ; i++)
  {
 candidates[i].name = argv [i + 1];
+candidates[i].votes = 0;
  }
 int votes_count =get_int("Number of votes: ");
 
@@ -73,14 +74,14 @@ void print_winner()
 int max_votes=0;
 for(int i=0 ; i < candidate_count ; i++)
 {
-if(candidate[i].votes > max_votes)
+if(candidates[i].votes > max_votes)
 {
-max_votes = candidate[i]_votes
+max_votes = candidate[i].votes
 }
 }
 for(int i=0 ; i < candidate_count ; i++)
 {
-if(candidate[i]_votes == max_votes)
+if(candidate[i].votes == max_votes)
 {
 printf("%s\n",candidates[i].name);
 }
