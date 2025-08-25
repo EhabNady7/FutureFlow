@@ -16,5 +16,5 @@ else:
         print("Before grade 1")
               elif grade >= 16:
         print("Grade 16+")
-    else:
-         print(f"Grade (grade)")
+        else:
+print(f"Grade (grade)")
