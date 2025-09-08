@@ -1,2 +1,3 @@
-SELECT COUNT(*) FROM songs WHERE duration_ms = 200000;
-
+SELECT name
+FROM songs;
+ORDER BY tempo ASC;
