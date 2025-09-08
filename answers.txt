@@ -1,0 +1,54 @@
+SELECT name FROM songs ORDER BY duration_ms DESC LIMIT 1;
+
+SELECT COUNT(*) FROM songs WHERE duration_ms = 200000;
+
+SELECT COUNT(*) FROM songs WHERE name LIKE '%feat.%';
+
+SELECT artists.name
+FROM artists
+JOIN songs_artists ON artists.id = songs_artists.artist_id
+JOIN songs ON songs.id = songs_artists.song_id
+GROUP BY artists.name
+ORDER BY COUNT(songs.id) DESC
+LIMIT 1;
+
+SELECT COUNT(*)
+FROM songs
+JOIN songs_artists ON songs.id = songs_artists.song_id
+JOIN artists ON artists.id = songs_artists.artist_id
+WHERE artists.name = 'Drake';
+
+SELECT songs.name
+FROM songs
+JOIN songs_artists ON songs.id = songs_artists.song_id
+JOIN artists ON artists.id = songs_artists.artist_id
+WHERE artists.name = 'Post Malone'
+ORDER BY songs.duration_ms DESC
+LIMIT 1;
+
+SELECT COUNT(*)
+FROM songs
+JOIN albums ON songs.album_id = albums.id
+JOIN songs_artists ON songs.id = songs_artists.song_id
+JOIN artists ON artists.id = songs_artists.artist_id
+WHERE albums.name = 'Scorpion' AND artists.name = 'Drake';
+
+SELECT DISTINCT artists.name
+FROM artists
+JOIN songs_artists ON artists.id = songs_artists.artist_id
+JOIN songs ON songs.id = songs_artists.song_id
+JOIN albums ON songs.album_id = albums.id
+WHERE albums.name = 'Scorpion';
+
+SELECT COUNT(*)
+FROM (
+    SELECT songs.id
+    FROM songs
+    JOIN songs_artists ON songs.id = songs_artists.song_id
+    GROUP BY songs.id
+    HAVING COUNT(artist_id) > 1
+) AS multi_artist_songs;
+
+SELECT name
+FROM songs
+WHERE LOWER(name) LIKE '%love%';
