@@ -1,4 +1,5 @@
-SELECT AVG(s.energy) AS average_energy
-FROM songs AS s
-JOIN artists AS a NO a.id = s.artist_id
-WHERE a.name = 'Drake';
+SELECT AVG(energy)
+FROM songs
+JOIN songs_artists ON songs.id = songs_artists.song_id
+JOIN artists ON artists.id = songs_artists.artist_id
+WHERE artists.name = 'Drake';

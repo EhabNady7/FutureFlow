@@ -1,2 +1,2 @@
-SELECT name FROM songs ORDER BY duration_ms DESC LIMIT 1;
-
+SELECT name
+FROM songs;

@@ -1,4 +1,5 @@
-SELECT s.name
-FROM songs AS s
-JOIN artists AS a NO a.id = s.artist_id
-WHERE a.name = 'Post Malone';
+SELECT songs.name
+FROM songs
+JOIN songs_artists ON songs.id = songs_artists.song_id
+JOIN artists ON artists.id = songs_artists.artist_id
+WHERE artists.name = 'Post Malone';
