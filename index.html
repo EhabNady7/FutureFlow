@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <title>Trivia!</title>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // --- Part 1: Multiple Choice ---
+            const mcqButtons = document.querySelectorAll(".mcq .choice");
+            const mcqFeedback = document.getElementById("mcq-feedback");
+
+            let answered = false; // علشان نسمح بمحاولة واحدة بس
+
+            mcqButtons.forEach(button => {
+                button.addEventListener("click", () => {
+                    if (answered) return; // لو جاوب خلاص، متسمحش بمحاولة تانية
+                    answered = true;
+
+                    mcqButtons.forEach(b => b.classList.remove("correct", "incorrect"));
+
+                    if (button.innerText === "Mars") {
+                        button.classList.add("correct");
+                        mcqFeedback.textContent = "Correct!";
+                        mcqFeedback.style.color = "green";
+                    } else {
+                        button.classList.add("incorrect");
+                        mcqFeedback.textContent = "Incorrect";
+                        mcqFeedback.style.color = "red";
+                    }
+
+                    // قفل كل الأزرار بعد أول إجابة
+                    mcqButtons.forEach(b => b.disabled = true);
+                });
+            });
+
+            // --- Part 2: Free Response ---
+            const freeResponseInput = document.getElementById("free-response");
+            const checkAnswerBtn = document.getElementById("check-answer");
+            const frqFeedback = document.getElementById("frq-feedback");
+
+            checkAnswerBtn.addEventListener("click", () => {
+                const answer = freeResponseInput.value.trim().toLowerCase();
+
+                freeResponseInput.classList.remove("correct", "incorrect");
+
+                if (answer === "shakespeare" || answer === "william shakespeare") {
+                    freeResponseInput.classList.add("correct");
+                    frqFeedback.textContent = "Correct!";
+                    frqFeedback.style.color = "green";
+                } else {
+                    freeResponseInput.classList.add("incorrect");
+                    frqFeedback.textContent = "Incorrect";
+                    frqFeedback.style.color = "red";
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="header">
+        <h1>Trivia!</h1>
+    </div>
+
+    <div class="container">
+        <!-- Part 1 -->
+        <div class="section">
+            <h2>Part 1: Multiple Choice </h2>
+            <hr>
+            <h3>Which planet is known as the Red Planet?</h3>
+            <div class="mcq">
+                <button class="choice">Earth</button>
+                <button class="choice">Mars</button>
+                <button class="choice">Jupiter</button>
+            </div>
+            <p id="mcq-feedback"></p>
+        </div>
+
+        <!-- Part 2 -->
+        <div class="section">
+            <h2>Part 2: Free Response</h2>
+            <hr>
+            <h3>Who wrote the play "Romeo and Juliet"?</h3>
+            <input type="text" id="free-response" placeholder="Type your answer here">
+            <button id="check-answer">Submit</button>
+            <p id="frq-feedback"></p>
+        </div>
+    </div>
+</body>
+</html>
