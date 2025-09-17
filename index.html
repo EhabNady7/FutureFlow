@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FutureFlow</title>
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    nav {
+      background: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h1 {
+      font-size: 24px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      color: #facc15;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)),
+                  url('images/profile.jpg') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 25px;
+      max-width: 600px;
+    }
+
+    .hero button {
+      background: #e67e22;
+      border: none;
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+    }
+
+    .hero button:hover {
+      background: #d35400;
+    }
+header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 50px; background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: sticky; top: 0; z-index: 10;
+    }
+    header .logo { font-size: 22px; font-weight: bold; color: #2a73ff; }
+    nav a { margin: 0 15px; text-decoration: none; color: #333; font-weight: 500; }
+    nav a:hover { color: #2a73ff; }
+    .profile-container {
+      position: relative;
+    }
+    .profile-icon {
+      font-size: 26px; cursor: pointer; color: #333;
+    }
+
+    /* Profile */
+
+
+
+    /* Majors Section */
+    .majors {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      padding: 50px;
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .major-card {
+      background: #fff;
+      padding: 30px 20px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+a {
+  text-decoration: none;
+  color: inherit; /* keeps the text color same as surrounding text */
+}
+    .major-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .major-card i {
+      font-size: 50px;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .major-card:hover i {
+      transform: scale(1.2);
+    }
+
+    /* Unique icon colors */
+    .cs i { color: #4a90e2; }      /* Blue */
+    .eng i { color: #ff9800; }     /* Orange */
+    .med i { color: #e53935; }     /* Red */
+    .bus i { color: #43a047; }     /* Green */
+    .art i { color: #9c27b0; }    /* Purple */
+    .sci i { color: #00acc1; }     /* Cyan */
+    .law i { color: #fbc02d; }     /* Gold */
+    .lang i { color: #795548; }    /* Brown */
+
+    .major-card h4 {
+      font-size: 20px;
+      margin: 10px 0;
+      color: #222;
+    }
+
+    .major-card p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .majors {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .majors {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+  <nav>
+    <h1>FutureFlow</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+     <li><a href="#majors">Majors</a></li>
+      <li><a href="about.html">About</a></li>
+
+    </ul>
+  </nav>
+
+
+  <!-- Hero Section -->
+<section class="hero">
+  <h2>Find Your Perfect Major</h2>
+  <p>Choose the right path for your future. Explore different majors and discover what fits you best.</p>
+  <div id="ExplorContainer">
+    <button onclick="window.location.href='pre-test.html'">Start Exploring</button>
+
+  </div>
+</section>
+<section class="majors" id="majors"></section>
+
+  <!-- Majors Section -->
+<section class="majors">
+  <a href="about_cs.html" class="major-card cs">
+    <i class="fas fa-laptop-code"></i>
+    <h4>Computer Science</h4>
+    <p>Learn coding, AI, and software development to shape the future.</p>
+  </a>
+
+  <a href="about_eng.html" class="major-card eng">
+    <i class="fas fa-cogs"></i>
+    <h4>Engineering</h4>
+    <p>Design and innovate solutions for real-world challenges.</p>
+  </a>
+
+  <a href="about_med.html" class="major-card med">
+    <i class="fas fa-stethoscope"></i>
+    <h4>Medicine</h4>
+    <p>Help people and make a difference with a career in healthcare.</p>
+  </a>
+
+  <a href="about_bus.html" class="major-card bus">
+    <i class="fas fa-chart-line"></i>
+    <h4>Business</h4>
+    <p>Master management, finance, and marketing for a global career.</p>
+  </a>
+
+  <a href="about_arts.html" class="major-card art">
+    <i class="fas fa-palette"></i>
+    <h4>Arts</h4>
+    <p>Nurtures creativity and self-expression through design, performance, and visual culture.</p>
+  </a>
+
+  <a href="about_sci.html" class="major-card sci">
+    <i class="fas fa-microscope"></i>
+    <h4>Sciences</h4>
+    <p>Explore biology, chemistry, and physics to understand our world.</p>
+  </a>
+
+  <a href="about_law.html" class="major-card law">
+    <i class="fas fa-balance-scale"></i>
+    <h4>Law</h4>
+    <p>Defend justice, shape policies, and build a career in legal practice.</p>
+  </a>
+
+  <a href="about_lang.html" class="major-card lang">
+    <i class="fas fa-language"></i>
+    <h4>Languages</h4>
+    <p>Discover cultures, master communication, and connect with the world.</p>
+  </a>
+</section>
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 FutureFlow. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
