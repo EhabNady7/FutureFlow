@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>General Test - FutureFlow</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Blurred Background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url("images/profile.jpg") center/cover no-repeat;
+      filter: blur(8px);
+      z-index: -1;
+    }
+
+    /* Overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      z-index: -1;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #2c3e50;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+    }
+
+    .navbar .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      color: #facc15;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 50px 20px 20px;
+      color: #2c3e50;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    /* Test Container */
+    .test-container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .progress-container {
+      width: 100%;
+      background: #ddd;
+      border-radius: 20px;
+      margin: 20px 0;
+      height: 20px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background:  #e67e22;
+      transition: width 0.4s ease;
+    }
+
+
+    .question {
+      margin: 20px 0;
+      padding: 15px;
+      background: #f9f9f9;
+      border-left: 5px solid #2c3e50;
+      border-radius: 8px;
+    }
+
+    .question p {
+      margin: 0 0 10px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .question label {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+
+    button {
+      background: #e67e22;
+      border: none;
+      padding: 14px 30px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      display: block;
+      margin: 25px auto 0;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background:  #d35400;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">FutureFlow</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#majors">Majors</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>General Faculty Matching Test</h1>
+    <p>Answer all questions carefully to discover which major suits you best.</p>
+  </div>
+
+  <!-- Test Form -->
+  <div class="test-container">
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <form id="quizForm">
+
+      <div class="question">
+        <p>1. Do you like working in a team?</p>
+        <label><input type="radio" name="q1" value="Engineering, Computer Science"> Yes</label>
+        <label><input type="radio" name="q1" value="Business,Science, Medicine"> Maybe</label>
+        <label><input type="radio" name="q1" value="Law, Arts, Languages"> No</label>
+      </div>
+
+      <div class="question">
+        <p>2. Do you enjoy helping sick people?</p>
+        <label><input type="radio" name="q2" value="Medicine"> Yes</label>
+        <label><input type="radio" name="q2" value="Science"> Maybe</label>
+        <label><input type="radio" name="q2" value="Law, Engineering, Languages, Arts"> No</label>
+      </div>
+
+      <div class="question">
+        <p>3.Do you love solving math problems?</p>
+        <label><input type="radio" name="q3" value="Engineering, Business"> Yes</label>
+        <label><input type="radio" name="q3" value="Computer Science, Science"> Maybe</label>
+        <label><input type="radio" name="q3" value="Arts, Law, Languages"> No</label>
+      </div>
+
+      <div class="question">
+        <p>4.Do you enjoy coding?</p>
+        <label><input type="radio" name="q4" value="Computer Science"> Yes</label>
+        <label><input type="radio" name="q4" value="Engineering, Science"> Maybe</label>
+        <label><input type="radio" name="q4" value="Arts, Languages, Medcine, Law"> No</label>
+      </div>
+
+      <div class="question">
+        <p>5. Do you like learning new languages</p>
+        <label><input type="radio" name="q5" value="Languages"> Yes</label>
+        <label><input type="radio" name="q5" value="Computer Science, Law"> Maybe</label>
+        <label><input type="radio" name="q5" value="Arts"> No</label>
+      </div>
+
+      <div class="question">
+        <p>6.Do you enjoy debating and defending opinions?</p>
+        <label><input type="radio" name="q6" value="Law, Business"> Yes</label>
+        <label><input type="radio" name="q6" value="Computer Science,Science"> Maybe</label>
+        <label><input type="radio" name="q6" value="Arts,Languages, Medicine"> No</label>
+      </div>
+
+      <div class="question">
+        <p>7. Do you like drawing or creative arts?</p>
+        <label><input type="radio" name="q7" value="Arts"> Yes</label>
+        <label><input type="radio" name="q7" value="Engineering, Computer Science"> Maybe</label>
+        <label><input type="radio" name="q7" value="Law, Language, Medicine, Science, Business"> No</label>
+      </div>
+
+      <div class="question">
+        <p>8. Do you enjoy doing experiments?</p>
+        <label><input type="radio" name="q8" value="Science, Medicine"> Yes</label>
+        <label><input type="radio" name="q8" value="Computer Science, Business"> Maybe</label>
+        <label><input type="radio" name="q8" value="Arts, Languages,Law, Engineering"> No</label>
+      </div>
+
+      <div class="question">
+        <p>9. Are you detail-oriented?</p>
+        <label><input type="radio" name="q9" value="Engineering,Business, Computer Science, Law"> Yes</label>
+        <label><input type="radio" name="q9" value="Medicine,Science, Arts "> Maybe</label>
+        <label><input type="radio" name="q9" value="Language"> No</label>
+      </div>
+
+      <div class="question">
+        <p>10. Do you enjoy public speaking?</p>
+        <label><input type="radio" name="q10" value="Law, Languages, Business"> Yes</label>
+        <label><input type="radio" name="q10" value="Medicine, Science, Computer Science"> Maybe</label>
+        <label><input type="radio" name="q10" value="Arts,Engineering"> No</label>
+      </div>
+
+      <div class="question">
+        <p>11. Do you prefer long-term projects?</p>
+        <label><input type="radio" name="q11" value="Engineering, Science, Business"> Yes</label>
+        <label><input type="radio" name="q11" value="Medicine, Arts, Computer Science"> Maybe</label>
+        <label><input type="radio" name="q11" value="Law,Languages"> No</label>
+      </div>
+
+      <div class="question">
+        <p>12. Do you like studying anatomy?</p>
+        <label><input type="radio" name="q12" value="Medicine"> Yes</label>
+        <label><input type="radio" name="q12" value="Science, Computer Science"> Maybe</label>
+        <label><input type="radio" name="q12" value="Arts,Engineering, Law, Languages, Business, Computer Science"> No</label>
+      </div>
+
+      <div class="question">
+        <p>13. Do you enjoy designing things?</p>
+        <label><input type="radio" name="q13" value="Arts,Engineering"> Yes</label>
+        <label><input type="radio" name="q13" value=" Computer Science"> Maybe</label>
+        <label><input type="radio" name="q13" value="Medicine, Science, Law, Languages, Business"> No</label>
+      </div>
+
+      <div class="question">
+        <p>14.Do you enjoy reading literature?</p>
+        <label><input type="radio" name="q14" value="Arts, Languages"> Yes</label>
+        <label><input type="radio" name="q14" value="Law"> Maybe</label>
+        <label><input type="radio" name="q14" value="Engineering, Business, Medicine, Science, Computer Science"> No</label>
+      </div>
+
+      <div class="question">
+        <p>15.Do you like solving real-world problems?</p>
+        <label><input type="radio" name="q15" value="Engineering, Science, Business"> Yes</label>
+        <label><input type="radio" name="q15" value="Medicine ,Law , Computer Science"> Maybe</label>
+        <label><input type="radio" name="q15" value="Arts, Languages"> No</label>
+      </div>
+
+      <div class="question">
+        <p>16. Do you enjoy performing on stage?</p>
+        <label><input type="radio" name="q16" value="Law"> Yes</label>
+        <label><input type="radio" name="q16" value="Arts, Languages"> Maybe</label>
+        <label><input type="radio" name="q16" value="Engineering, Medicine, Science, Computer Science, Business"> No</label>
+      </div>
+
+      <div class="question">
+        <p>17. Do you care about justice?</p>
+        <label><input type="radio" name="q17" value="Law"> Yes</label>
+        <label><input type="radio" name="q17" value="Arts"> Maybe</label>
+        <label><input type="radio" name="q17" value="Medicine, Science, Computer Science, Languages, Business"> No</label>
+      </div>
+
+      <div class="question">
+        <p>18.Do you enjoy working with computers?</p>
+        <label><input type="radio" name="q18" value="Computer Science ,Engineering"> Yes</label>
+        <label><input type="radio" name="q18" value="Medicine, Science"> Maybe</label>
+        <label><input type="radio" name="q18" value="Arts,Law, Languages, Business"> No</label>
+      </div>
+
+      <div class="question">
+        <p>19. Do you like researching nature?</p>
+        <label><input type="radio" name="q19" value="Science"> Yes</label>
+        <label><input type="radio" name="q19" value="Arts"> Maybe</label>
+        <label><input type="radio" name="q19" value="Law, Languages, Business,Engineering, Medicine, , Computer Science"> No</label>
+      </div>
+
+      <div class="question">
+        <p>20. Do you enjoy precise work with hands?</p>
+        <label><input type="radio" name="q20" value="Medicine"> Yes</label>
+        <label><input type="radio" name="q20" value="Arts, Science"> Maybe</label>
+        <label><input type="radio" name="q20" value="Law, Languages, Business,Engineering, Computer Science"> No</label>
+      </div>
+
+      <div class="question">
+        <p>21.Can you work under pressure?</p>
+        <label><input type="radio" name="q21" value="Medicine, Law, Business"> Yes</label>
+        <label><input type="radio" name="q21" value="Engineering, Science, Computer Science"> Maybe</label>
+        <label><input type="radio" name="q21" value="Languages,Arts"> No</label>
+      </div>
+
+      <div class="question">
+        <p>22. Do you enjoy statistics?</p>
+        <label><input type="radio" name="q22" value=" Business,Engineering, Computer Science"> Yes</label>
+        <label><input type="radio" name="q22" value="Science"> Maybe</label>
+        <label><input type="radio" name="q22" value="Law, Languages,Medicine,Arts"> No</label>
+      </div>
+
+      <div class="question">
+        <p>23. Do you like inventing things?</p>
+        <label><input type="radio" name="q23" value="Engineering, Computer Science"> Yes</label>
+        <label><input type="radio" name="q23" value=" Science"> Maybe</label>
+        <label><input type="radio" name="q23" value="Law, Languages,Arts, Business,Medicine"> No</label>
+      </div>
+
+      <div class="question">
+        <p>24. Do you enjoy storytelling?</p>
+        <label><input type="radio" name="q24" value="Languages, Business,Arts"> Yes</label>
+        <label><input type="radio" name="q24" value="Law, Computer Science"> Maybe</label>
+        <label><input type="radio" name="q24" value="Medicine, Science, Engineering"> No</label>
+      </div>
+
+      <div class="question">
+        <p>25.Do you like helping people directly?</p>
+        <label><input type="radio" name="q25" value="Medicine, Law,Business"> Yes</label>
+        <label><input type="radio" name="q25" value="Science ,Engineering"> Maybe</label>
+        <label><input type="radio" name="q25" value=" Languages,Arts, Computer Science"> No</label>
+      </div>
+
+      <div class="question">
+        <p>26.Do you enjoy working alone?</p>
+        <label><input type="radio" name="q26" value="Arts,Languages,Law"> Yes</label>
+        <label><input type="radio" name="q26" value=" Science, Business,Engineering,Medicine"> Maybe</label>
+        <label><input type="radio" name="q26" value="  Computer Science"> No</label>
+      </div>
+
+      <div class="question">
+        <p>27. Do you enjoy leadership roles?</p>
+        <label><input type="radio" name="q27" value="Law, Business,Engineering"> Yes</label>
+        <label><input type="radio" name="q27" value="Computer Science, Science ,Medicine"> Maybe</label>
+        <label><input type="radio" name="q27" value=" Languages,Arts"> No</label>
+      </div>
+
+      <div class="question">
+        <p>28. Do you enjoy solving puzzles?</p>
+        <label><input type="radio" name="q28" value="Medicine"> Yes</label>
+        <label><input type="radio" name="q28" value="Arts, Science"> Maybe</label>
+        <label><input type="radio" name="q28" value="Law, Languages, Business,Engineering, Computer Science"> No</label>
+      </div>
+
+      <div class="question">
+        <p>29. Do you like understanding cultures?</p>
+        <label><input type="radio" name="q29" value=" Engineering, Computer Science"> Yes</label>
+        <label><input type="radio" name="q29" value=" Science, Business"> Maybe</label>
+        <label><input type="radio" name="q29" value="Law,Medicine,Arts,Languages"> No</label>
+      </div>
+
+      <div class="question">
+        <p>30. Do you enjoy lab work?</p>
+        <label><input type="radio" name="q30" value=" Science"> Yes</label>
+        <label><input type="radio" name="q30" value="Medicine"> Maybe</label>
+        <label><input type="radio" name="q30" value="Arts,Law, Languages, Business,Engineering, Computer Science"> No</label>
+      </div>
+
+      <button type="submit">Submit Test</button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 FutureFlow. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("quizForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let answers = document.querySelectorAll("input[type=radio]:checked");
+      if (answers.length < 30) {
+        alert("Please answer all questions!");
+        return;
+      }
+
+      // Score counter
+      let scores = {
+        "Medicine": 0,
+        "Dentistry": 0,
+        "Engineering": 0,
+        "Computer Science": 0,
+        "Languages": 0,
+        "Law": 0,
+        "Arts": 0,
+        "Science": 0
+      };
+
+    answers.forEach(a => {
+  let selectedMajors = a.value.split(",");
+  selectedMajors.forEach(m => {
+    m = m.trim();
+    if (scores[m] !== undefined) {
+      scores[m] += 1;
+    }
+  });
+});
+      // Get the highest score
+      let bestFaculty = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+
+      // Redirect with result
+      window.location.href = "result.html?faculty=" + encodeURIComponent(bestFaculty);
+    });
+
+  const totalQuestions = 30;
+    const progressBar = document.getElementById("progressBar");
+
+    document.querySelectorAll("input[type=radio]").forEach(input => {
+      input.addEventListener("change", () => {
+        let answered = document.querySelectorAll("input[type=radio]:checked").length;
+        let progress = (answered / totalQuestions) * 100;
+        progressBar.style.width = progress + "%";
+      });
+    });
+  </script>
+</body>
+</html>

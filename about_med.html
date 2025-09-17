@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicine Faculty</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                  url("images/profile.jpg") center/cover no-repeat;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #2c3e50;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    header nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    header nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    header nav ul li a:hover {
+      color: #facc15;
+    }
+
+    .about-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px 50px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 700px;
+      width: 90%;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .card h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #ddd;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      color: #facc15;
+      font-weight: bold;
+    }
+
+    .card button {
+      background: #e67e22;
+      border: none;
+      padding: 14px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      transition: background 0.3s ease;
+      margin-top: 15px;
+    }
+
+    .card button:hover {
+      background: #d35400;
+    }
+
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>FutureFlow</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#majors">Majors</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="about-container">
+    <div class="card">
+      <h2>Medicine Faculty</h2>
+      <p>
+        The <span class="highlight">Medicine Faculty</span> is for those who dream of becoming <span class="highlight">doctors</span>, <span class="highlight">healers</span>, and <span class="highlight">life-savers</span>.  
+        It requires dedication, compassion, and a strong desire to improve people’s health and well-being.
+      </p>
+      <p>
+        You’ll explore <span class="highlight">anatomy</span>, <span class="highlight">physiology</span>, <span class="highlight">pharmacology</span>, and <span class="highlight">clinical practice</span>.  
+        From learning how the body works to diagnosing diseases and treating patients, you’ll gain the skills to make a real difference in people’s lives.
+      </p>
+      <p>
+        Ready to see if your path is to become a <span class="highlight">doctor</span>? Take the test and discover if Medicine is the right faculty for you.
+      </p>
+      <button onclick="window.location.href='med.html'">Go to Medicine Test</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 FutureFlow. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

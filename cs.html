@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Computer Science Test - FutureFlow</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url("images/profile.jpg") center/cover no-repeat;
+      filter: blur(8px);
+      z-index: -1;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      z-index: -1;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color:#2c3e50;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+    }
+
+    .navbar .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      color: #facc15;
+    }
+
+    /* Test Container */
+    .test-container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .test-container h1 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+.progress-container {
+  width: 100%;
+  background: #ddd;
+  border-radius: 20px;
+  margin: 20px 0;
+  height: 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #e67e22;
+  transition: width 0.4s ease;
+}
+
+    .question {
+      margin: 20px 0;
+      padding: 15px;
+      background: #f9f9f9;
+      border-left: 5px solid #2c3e50;
+      border-radius: 8px;
+    }
+
+    .question p {
+      margin: 0 0 10px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    button {
+      background: #e67e22;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background:  #d35400;
+    }
+
+    /* Result Box */
+    .result-box {
+      margin-top: 30px;
+      padding: 20px;
+      background: #eaf4ff;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 18px;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      background-color:#2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">FutureFlow</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#majors">Majors</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+
+  <!-- Test -->
+  <div class="test-container">
+    <h1>Computer Science Major Test</h1>
+<div class="progress-container">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+    <form id="csTestForm">
+      <div class="question">
+        <p>1. Do you enjoy solving logical problems?</p>
+        <label><input type="radio" name="q1" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q1" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>2. Are you interested in coding and programming?</p>
+        <label><input type="radio" name="q2" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q2" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>3. Do you like working with technology and software?</p>
+        <label><input type="radio" name="q3" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q3" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>4. Are you curious about how computers and systems work?</p>
+        <label><input type="radio" name="q4" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q4" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>5. Do you enjoy building or creating applications/websites?</p>
+        <label><input type="radio" name="q5" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q5" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>6. Are you good at mathematics and logical reasoning?</p>
+        <label><input type="radio" name="q6" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q6" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>7. Do you like analyzing and solving complex problems?</p>
+        <label><input type="radio" name="q7" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q7" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>8. Are you comfortable learning new programming languages?</p>
+        <label><input type="radio" name="q8" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q8" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>9. Do you enjoy teamwork on tech-related projects?</p>
+        <label><input type="radio" name="q9" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q9" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>10. Are you motivated to keep up with technology trends?</p>
+        <label><input type="radio" name="q10" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q10" value="no"> No</label>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <div class="result-box" id="resultBox"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 FutureFlow. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("csTestForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      let answers = document.querySelectorAll("input[type=radio]:checked");
+      if (answers.length < 10) {
+        alert("Please answer all questions!");
+        return;
+      }
+
+      let score = 0;
+      answers.forEach(a => {
+        if (a.value === "yes") score++;
+      });
+
+      let resultText = "";
+      if (score >= 7) {
+        resultText = "✅ Computer Science is an excellent fit for you! You have strong logical and technical interests.";
+      } else if (score >= 4) {
+        resultText = "⚖ You may find Computer Science interesting, but consider the challenges of programming and logic.";
+      } else {
+        resultText = "❌ Computer Science might not be the best fit. You may want to explore other majors.";
+      }
+
+      const resultBox = document.getElementById("resultBox");
+      resultBox.style.display = "block";
+      resultBox.innerText = resultText;
+    });
+const totalQuestions = 10;
+const progressBar = document.getElementById("progressBar");
+
+document.querySelectorAll("input[type=radio]").forEach(input => {
+  input.addEventListener("change", () => {
+    let answered = document.querySelectorAll("input[type=radio]:checked").length;
+    let progress = (answered / totalQuestions) * 100;
+    progressBar.style.width = progress + "%";
+ 
+});
+});
+  </script>
+</body>
+</html>

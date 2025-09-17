@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Result - FutureFlow</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Background Image with Blur */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url("images/profile.jpg") center/cover no-repeat;
+      z-index: -2;
+    }
+
+    /* Overlay for dimming */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: -1;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: rgba(44, 62, 80, 0.9);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .navbar .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      color: #facc15;
+    }
+
+    /* Centered Blurred Box */
+    .result-container {
+      max-width: 700px;
+      margin: auto;
+      margin-top: 60px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px 50px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      animation: fadeIn 1s ease-in-out;
+      color: #fff;
+    }
+
+    .result-container h1 {
+      margin-bottom: 20px;
+    }
+
+    .result-container p {
+      font-size: 18px;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .faculty {
+      font-size: 24px;
+      font-weight: bold;
+      color: #facc15;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: #e67e22;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      margin: 10px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #d35400;
+    }
+
+    /* Footer */
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">FutureFlow</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#majors">Majors</a></li>
+      <li><a href="about.html">About</a></li>
+
+    </ul>
+  </div>
+
+  <!-- Result Box -->
+  <div class="result-container">
+    <h1>Your Recommended Faculty</h1>
+    <div class="faculty" id="facultyName">Loading...</div>
+    <p id="facultyDesc"></p>
+
+    <button onclick="window.location.href='index.html'">Back to Home</button>
+    <button id="majorTestBtn">Take Major Test</button>
+  </div>
+
+  <!-- Footer -->
+ <footer>
+    <p>&copy; 2025 FutureFlow. All Rights Reserved.</p>
+  </footer>
+<script>
+    const facultyDescriptions = {
+  "Medicine": "Medicine faculty prepares students for careers as doctors and healthcare professionals. It requires strong dedication and a passion for helping others.",
+  "Business": "Business faculty equips students with skills in management, finance, and marketing to lead organizations and drive growth.",
+  "Engineering": "Engineering faculty focuses on problem-solving, design, and building innovative solutions for real-world challenges.",
+  "Computer Science": "Computer Science faculty equips students with skills in programming, algorithms, data science, and modern technologies.",
+  "Languages": "Languages faculty helps students master foreign languages, literature, and communication skills for diverse career opportunities.",
+  "Law": "Law faculty prepares students to understand legal systems, justice, and advocacy. It requires critical thinking and analytical skills.",
+  "Arts": "Arts faculty nurtures creativity, imagination, and expression in fields such as design, music, and visual arts.",
+  "Science": "Science faculty provides a solid foundation in biology, chemistry, physics, and mathematics for research and academic careers."
+};
+
+    const facultyTests = {
+      "Medicine": "med.html",
+      "Business": "bus.html",
+      "Engineering": "eng.html",
+      "Computer Science": "cs.html",
+      "Languages": "lang.html",
+      "Law": "law.html",
+      "Arts": "arts.html",
+      "Science": "sci.html"
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const faculty = urlParams.get("faculty");
+
+    if (faculty && facultyDescriptions[faculty]) {
+      document.getElementById("facultyName").innerText = faculty;
+      document.getElementById("facultyDesc").innerText = facultyDescriptions[faculty];
+      document.getElementById("majorTestBtn").onclick = () => {
+        window.location.href = facultyTests[faculty];
+      };
+    } else {
+      document.getElementById("facultyName").innerText = "No Result Found";
+      document.getElementById("facultyDesc").innerText = "Please try the test again.";
+      document.getElementById("majorTestBtn").style.display = "none";
+    }
+  </script>
+</body>
+</html>

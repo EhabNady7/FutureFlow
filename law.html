@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Law Major Test - FutureFlow</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url("images/profile.jpg") center/cover no-repeat;
+      filter: blur(8px);
+      z-index: -1;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      z-index: -1;
+    }
+
+    .navbar {
+      background-color: #2c3e50;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+    }
+
+    .navbar .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .navbar ul li a:hover {
+      color: #facc15;
+    }
+
+    .test-container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .test-container h1 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .progress-container {
+      width: 100%;
+      background: #ddd;
+      border-radius: 20px;
+      margin: 20px 0;
+      height: 20px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background:  #e67e22;
+      transition: width 0.4s ease;
+    }
+
+    .question {
+      margin: 20px 0;
+      padding: 15px;
+      background: #f9f9f9;
+      border-left: 5px solid #2c3e50;
+      border-radius: 8px;
+    }
+
+    .question p {
+      margin: 0 0 10px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    button {
+      background: #e67e22;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #d35400;
+    }
+
+    .result-box {
+      margin-top: 30px;
+      padding: 20px;
+      background: #eaf4ff;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 18px;
+      display: none;
+    }
+
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 50px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">FutureFlow</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#majors">Majors</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+
+  <div class="test-container">
+    <h1>Law Major Test</h1>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <form id="lawTestForm">
+      <div class="question">
+        <p>1. Do you enjoy reading and analyzing legal texts or rules?</p>
+        <label><input type="radio" name="q1" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q1" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>2. Are you interested in justice and fairness in society?</p>
+        <label><input type="radio" name="q2" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q2" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>3. Do you like debating and discussing different points of view?</p>
+        <label><input type="radio" name="q3" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q3" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>4. Do you pay attention to details and logical reasoning?</p>
+        <label><input type="radio" name="q4" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q4" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>5. Do you enjoy helping people solve problems fairly?</p>
+        <label><input type="radio" name="q5" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q5" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>6. Are you comfortable with long reading and research?</p>
+        <label><input type="radio" name="q6" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q6" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>7. Do you like public speaking or presenting arguments?</p>
+        <label><input type="radio" name="q7" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q7" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>8. Are you interested in laws, rights, and responsibilities?</p>
+        <label><input type="radio" name="q8" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q8" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>9. Do you enjoy analyzing case studies and real-life issues?</p>
+        <label><input type="radio" name="q9" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q9" value="no"> No</label>
+      </div>
+
+      <div class="question">
+        <p>10. Do you like solving conflicts using logic and fairness?</p>
+        <label><input type="radio" name="q10" value="yes"> Yes</label><br>
+        <label><input type="radio" name="q10" value="no"> No</label>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <div class="result-box" id="resultBox"></div>
+  </div>
+
+  <footer>
+    <p>© 2025 FutureFlow. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("lawTestForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      let answers = document.querySelectorAll("input[type=radio]:checked");
+      if (answers.length < 10) {
+        alert("Please answer all questions!");
+        return;
+      }
+
+      let score = 0;
+      answers.forEach(a => {
+        if (a.value === "yes") score++;
+      });
+
+      let resultText = "";
+      if (score >= 7) {
+        resultText = "✅ Law is a great fit for you! You have strong interest in justice, fairness, and reasoning.";
+      } else if (score >= 4) {
+        resultText = "⚖ You may find Law interesting, but consider exploring other majors too.";
+      } else {
+        resultText = "❌ Law might not be the best fit. You may want to explore other faculties.";
+      }
+
+      const resultBox = document.getElementById("resultBox");
+      resultBox.style.display = "block";
+      resultBox.innerText = resultText;
+    });
+
+    const totalQuestions = 10;
+    const progressBar = document.getElementById("progressBar");
+
+    document.querySelectorAll("input[type=radio]").forEach(input => {
+      input.addEventListener("change", () => {
+        let answered = document.querySelectorAll("input[type=radio]:checked").length;
+        let progress = (answered / totalQuestions) * 100;
+        progressBar.style.width = progress + "%";
+      });
+    });
+  </script>
+</body>
+</html>

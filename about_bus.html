@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FutureFlow | About Business</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                  url("images/profile.jpg") center/cover no-repeat;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #2c3e50;
+      padding: 15px 30px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 24px; font-weight: bold; }
+    header nav ul { list-style: none; display: flex; gap: 20px; }
+    header nav ul li a { text-decoration: none; color: #fff; font-weight: bold; }
+    header nav ul li a:hover { color: #facc15; }
+    .start-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px 50px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 700px;
+      width: 90%;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      animation: fadeIn 1s ease-in-out;
+    }
+    .card h2 { font-size: 32px; margin-bottom: 20px; color: #f1f1f1; }
+    .card p { font-size: 18px; margin-bottom: 15px; color: #ddd; line-height: 1.6; }
+    .highlight { color: #facc15; font-weight: bold; }
+    .card button {
+      background: #e67e22;
+      border: none;
+      padding: 14px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      transition: background 0.3s ease;
+      margin-top: 20px;
+    }
+    .card button:hover { background: #d35400; }
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>FutureFlow</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#majors">Majors</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Section -->
+  <div class="start-container">
+    <div class="card">
+      <h2>Business (Bus.) Faculty</h2>
+      <p>
+        Business faculty is where <span class="highlight">future leaders and entrepreneurs</span> are made.  
+        You’ll explore <span class="highlight">management, marketing, finance, and accounting</span>, while also
+        learning how organizations and economies really work.
+      </p>
+      <p>
+        It’s not just about theory – it’s about <span class="highlight">practical decision-making, leadership,
+        and innovation</span>. If you’re interested in <span class="highlight">running a company, building strategies,
+        or creating growth</span>, this faculty gives you the tools to turn ideas into success.
+      </p>
+      <p>
+        Whether you dream of becoming a <span class="highlight">CEO, startup founder, financial analyst,
+        or marketing strategist</span>, Business (Bus.) sets you on the right path.
+      </p>
+
+      <p style="margin-top: 25px; color: #f1f1f1;">
+        Curious to see if <span class="highlight">Business</span> is your perfect match?  
+        Take our dedicated <span class="highlight">Business Test</span> to discover if this path aligns with your
+        <span class="highlight">skills, ambitions, and passions</span>.
+      </p>
+      <button onclick="window.location.href='bus.html'">Go to Business Test</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 FutureFlow. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
